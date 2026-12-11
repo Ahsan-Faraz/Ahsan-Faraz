@@ -1,0 +1,32 @@
+{
+  "username": "Ahsan-Faraz",
+  "firstName": "Ahsan",
+  "tagline": "Full-stack AI engineer at NovaSphere Solutions. I build AI agents and the SaaS products around them.",
+  "status": "building TraceForge",
+  "tags": ["full-stack AI engineer", "LangGraph · RAG · agents", "Next.js SaaS", "Islamabad, PK"],
+
+  "accent": { "dark": "#B8FF3C", "light": "#C5F23D", "lightStrong": "#4D7C0F" },
+
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/ahsan-faraz-34138b319/", "primary": true },
+    { "label": "Email", "sub": "say hi", "url": "mailto:ahsanfaraza674@gmail.com" },
+    { "label": "Instagram", "url": "https://www.instagram.com/ahsanfaraz236/" },
+    { "label": "X", "sub": "@your_handle", "url": "" },
+    { "label": "Upwork", "sub": "hire me", "url": "" }
+  ],
+
+  "now": [
+    { "tag": "building", "text": "TraceForge", "note": "practice real AI incidents, like on the job" },
+    { "tag": "day job", "text": "NovaSphere Solutions", "note": "multi-agent apps with LangGraph + RAG" },
+    { "tag": "open to", "text": "Freelance work", "note": "multi-tenant SaaS and AI agents in Next.js" }
+  ],
+
+  "stack": [
+    { "group": "AI", "items": ["LangGraph", "LangChain", "RAG", "Claude API", "OpenAI API", "E2B"] },
+    { "group": "Web", "items": ["Next.js", "React", "Node.js", "TypeScript", "Python"] },
+    { "group": "Data + Ops", "items": ["PostgreSQL", "Docker", "GitHub Actions", "Sentry", "Linux"] }
+  ],
+
+  "excludeLanguages": ["Jupyter Notebook"],
+  "maxLanguages": 6
+}

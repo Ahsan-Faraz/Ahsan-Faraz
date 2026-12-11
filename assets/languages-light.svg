@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="200" viewBox="0 0 840 200" role="img" aria-label="Languages I use most">
+<title>Languages I use most</title>
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#000000" fill-opacity="0.06"/></pattern><style>
+.s{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+@keyframes f{from{opacity:0}}
+@keyframes u{from{opacity:0;transform:translateY(8px)}}
+@keyframes b{50%{opacity:0}}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes x{from{transform:scaleX(0)}}
+@keyframes dr{from{stroke-dashoffset:1}}
+.f{animation:f .6s ease-out backwards}
+.u{animation:u .7s cubic-bezier(.2,.8,.2,1) backwards}
+.blink{animation:b 1.1s steps(1) infinite}
+.pulse{animation:p 1.8s ease-in-out infinite}
+.grow{transform-box:fill-box;transform-origin:left center;animation:x 1.2s cubic-bezier(.2,.8,.2,1) .2s backwards}
+.draw{stroke-dasharray:1;animation:dr 1.6s ease-out .3s backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style></defs>
+<rect x=".5" y=".5" width="839" height="199" rx="16" fill="#FFFFFF" stroke="#D0D7DE"/>
+<rect x=".5" y=".5" width="839" height="199" rx="16" fill="url(#g)"/>
+<text x="28" y="46" class="s" font-size="19" font-weight="700" fill="#1F2328">Languages I ship in</text>
+<text x="812" y="45" text-anchor="end" class="m" font-size="11" fill="#59636E">by code size · 23 repos</text>
+<clipPath id="bar"><rect x="28" y="68" width="784" height="12" rx="6"/></clipPath>
+<g clip-path="url(#bar)"><rect x="28" y="68" width="784" height="12" fill="#F6F8FA"/><g class="grow"><rect x="28.00" y="68" width="397.28" height="12" fill="#3178c6"/><rect x="424.78" y="68" width="228.28" height="12" fill="#3572A5"/><rect x="652.55" y="68" width="88.67" height="12" fill="#f1e05a"/><rect x="740.73" y="68" width="44.59" height="12" fill="#563d7c"/><rect x="784.81" y="68" width="16.66" height="12" fill="#336790"/><rect x="800.98" y="68" width="7.11" height="12" fill="#384d54"/><rect x="807.59" y="68" width="4.91" height="12" fill="#59636E"/></g></g><g class="f" style="animation-delay:500ms"><circle cx="34" cy="108" r="5" fill="#3178c6"/>
+<text x="48" y="112" class="s" font-size="14" fill="#1F2328">TypeScript</text>
+<text x="265.3333333333333" y="112" text-anchor="end" class="m" font-size="12" fill="#59636E">50.6%</text></g><g class="f" style="animation-delay:560ms"><circle cx="295.3333333333333" cy="108" r="5" fill="#3572A5"/>
+<text x="309.3333333333333" y="112" class="s" font-size="14" fill="#1F2328">Python</text>
+<text x="526.6666666666666" y="112" text-anchor="end" class="m" font-size="12" fill="#59636E">29.1%</text></g><g class="f" style="animation-delay:620ms"><circle cx="556.6666666666666" cy="108" r="5" fill="#f1e05a"/>
+<text x="570.6666666666666" y="112" class="s" font-size="14" fill="#1F2328">JavaScript</text>
+<text x="788" y="112" text-anchor="end" class="m" font-size="12" fill="#59636E">11.2%</text></g><g class="f" style="animation-delay:680ms"><circle cx="34" cy="136" r="5" fill="#563d7c"/>
+<text x="48" y="140" class="s" font-size="14" fill="#1F2328">CSS</text>
+<text x="265.3333333333333" y="140" text-anchor="end" class="m" font-size="12" fill="#59636E">5.6%</text></g><g class="f" style="animation-delay:740ms"><circle cx="295.3333333333333" cy="136" r="5" fill="#336790"/>
+<text x="309.3333333333333" y="140" class="s" font-size="14" fill="#1F2328">PLpgSQL</text>
+<text x="526.6666666666666" y="140" text-anchor="end" class="m" font-size="12" fill="#59636E">2.1%</text></g><g class="f" style="animation-delay:800ms"><circle cx="556.6666666666666" cy="136" r="5" fill="#384d54"/>
+<text x="570.6666666666666" y="140" class="s" font-size="14" fill="#1F2328">Dockerfile</text>
+<text x="788" y="140" text-anchor="end" class="m" font-size="12" fill="#59636E">0.8%</text></g><g class="f" style="animation-delay:860ms"><circle cx="34" cy="164" r="5" fill="#59636E"/>
+<text x="48" y="168" class="s" font-size="14" fill="#1F2328">Other</text>
+<text x="265.3333333333333" y="168" text-anchor="end" class="m" font-size="12" fill="#59636E">0.6%</text></g>
+</svg>

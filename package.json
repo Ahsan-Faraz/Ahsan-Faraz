@@ -1,0 +1,12 @@
+{
+  "name": "ahsan-faraz-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "draw": "node scripts/generate.mjs",
+    "demo": "node scripts/generate.mjs --demo"
+  },
+  "dependencies": {
+    "opentype.js": "^2.0.1"
+  }
+}
