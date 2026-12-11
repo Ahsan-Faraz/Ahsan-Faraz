@@ -1,32 +1,180 @@
 {
   "username": "Ahsan-Faraz",
   "firstName": "Ahsan",
-  "tagline": "Full-stack AI engineer at NovaSphere Solutions. I build AI agents and the SaaS products around them.",
+  "tagline": "Software engineer shipping AI-native SaaS: the agents, the RAG, and the product people actually pay for.",
   "status": "building TraceForge",
-  "tags": ["full-stack AI engineer", "LangGraph · RAG · agents", "Next.js SaaS", "Islamabad, PK"],
-
-  "accent": { "dark": "#B8FF3C", "light": "#C5F23D", "lightStrong": "#4D7C0F" },
-
+  "tags": [
+    "AI-native SaaS",
+    "agentic systems",
+    "MERN · Next.js",
+    "Cloud · DevOps"
+  ],
+  "accent": {
+    "dark": "#B8FF3C",
+    "light": "#C5F23D",
+    "lightStrong": "#4D7C0F"
+  },
   "links": [
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/ahsan-faraz-34138b319/", "primary": true },
-    { "label": "Email", "sub": "say hi", "url": "mailto:ahsanfaraza674@gmail.com" },
-    { "label": "Instagram", "url": "https://www.instagram.com/ahsanfaraz236/" },
-    { "label": "X", "sub": "@your_handle", "url": "" },
-    { "label": "Upwork", "sub": "hire me", "url": "" }
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/ahsan-faraz-34138b319/",
+      "primary": true
+    },
+    {
+      "label": "Email",
+      "sub": "say hi",
+      "url": "mailto:ahsanfaraza674@gmail.com"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/ahsanfaraz236/"
+    },
+    {
+      "label": "X",
+      "sub": "@your_handle",
+      "url": ""
+    },
+    {
+      "label": "Upwork",
+      "sub": "hire me",
+      "url": ""
+    }
   ],
-
-  "now": [
-    { "tag": "building", "text": "TraceForge", "note": "practice real AI incidents, like on the job" },
-    { "tag": "day job", "text": "NovaSphere Solutions", "note": "multi-agent apps with LangGraph + RAG" },
-    { "tag": "open to", "text": "Freelance work", "note": "multi-tenant SaaS and AI agents in Next.js" }
-  ],
-
   "stack": [
-    { "group": "AI", "items": ["LangGraph", "LangChain", "RAG", "Claude API", "OpenAI API", "E2B"] },
-    { "group": "Web", "items": ["Next.js", "React", "Node.js", "TypeScript", "Python"] },
-    { "group": "Data + Ops", "items": ["PostgreSQL", "Docker", "GitHub Actions", "Sentry", "Linux"] }
+    {
+      "group": "AI + Agents",
+      "items": [
+        "LangGraph",
+        "LangChain",
+        "RAG",
+        "Multi-agent systems",
+        "Claude API",
+        "OpenAI API",
+        "E2B"
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "Python"
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": [
+        "React",
+        "Next.js",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "Socket.io",
+        "JWT",
+        "Strapi"
+      ]
+    },
+    {
+      "group": "Databases",
+      "items": [
+        "MongoDB",
+        "PostgreSQL",
+        "MySQL",
+        "Prisma"
+      ]
+    },
+    {
+      "group": "Cloud",
+      "items": [
+        "AWS",
+        "Vercel",
+        "Netlify",
+        "Render",
+        "Docker",
+        "Kubernetes"
+      ]
+    },
+    {
+      "group": "DevOps",
+      "items": [
+        "Git",
+        "GitHub",
+        "GitHub Actions",
+        "Jenkins",
+        "Grafana",
+        "Prometheus",
+        "Sentry"
+      ]
+    }
   ],
-
-  "excludeLanguages": ["Jupyter Notebook"],
-  "maxLanguages": 6
+  "terminal": {
+    "host": "ahsan@islamabad: ~",
+    "whoami": [
+      "ahsan · software engineer · AI-native SaaS",
+      "I ship SaaS products with AI at the core, not bolted on."
+    ],
+    "now": [
+      "building agentic products at NovaSphere Solutions",
+      "launching TraceForge soon",
+      "LangGraph agents, RAG and multi-agent systems in production",
+      "open to freelance: multi-tenant SaaS + AI agents in Next.js"
+    ]
+  },
+  "role": {
+    "eyebrow": "Software engineer at NovaSphere Solutions · since Apr 2025",
+    "headline": "Agentic products, end to end",
+    "text": "I take AI features from idea to production: LangGraph agents, multi-agent orchestration and RAG inside, Next.js, React and Node.js outside, shipped with Docker and CI/CD.",
+    "stepsLabel": "every feature, from idea to production",
+    "steps": [
+      [
+        "Scope",
+        "what + why"
+      ],
+      [
+        "Design",
+        "agents + data"
+      ],
+      [
+        "Build",
+        "LangGraph + Next"
+      ],
+      [
+        "Test",
+        "on every change"
+      ],
+      [
+        "Deploy",
+        "Docker + CI/CD"
+      ],
+      [
+        "Monitor",
+        "alerts in prod"
+      ]
+    ]
+  },
+  "featured": {
+    "eyebrow": "Featured project · launching soon",
+    "name": "TraceForge",
+    "text": "A platform where engineers practice the real AI incidents companies face. Hiring managers add their own incidents to see how candidates think.",
+    "tiles": [
+      [
+        "25",
+        "incidents ready to solve"
+      ],
+      [
+        "E2B",
+        "sandboxed code runs"
+      ],
+      [
+        "4",
+        "hidden test types: cost, security, latency, evals"
+      ]
+    ]
+  },
+  "heatmapMonths": 3
 }

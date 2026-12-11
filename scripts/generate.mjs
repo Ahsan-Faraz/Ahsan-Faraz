@@ -51,7 +51,7 @@ const wrap = (text, size, maxW) => {
   const lines = []; let line = '';
   for (const word of text.split(' ')) {
     const tryLine = line ? `${line} ${word}` : word;
-    if (measure(tryLine, size) > maxW && line) { lines.push(line); line = word; } else line = tryLine;
+    if (measure(tryLine, size) > maxW * 0.93 && line) { lines.push(line); line = word; } else line = tryLine;
   }
   return line ? [...lines, line] : lines;
 };
@@ -174,28 +174,15 @@ function hero(t) {
   const pt = (r, i, o = -90) => { const a = (Math.PI / 180) * (60 * i + o); return [+(cx + r * Math.cos(a)).toFixed(1), +(cy + r * Math.sin(a)).toFixed(1)]; };
   const hex = (r) => Array.from({ length: 6 }, (_, i) => pt(r, i).join(',')).join(' ');
   let b = '';
-  // mark: a tiny animated AI-agent graph (one orchestrator in the middle, six agents around it)
-  const nodes = Array.from({ length: 6 }, (_, i) => pt(31, i, -60));
-  b += `<g class="u"><polygon points="${hex(56)}" fill="${t.accent}" fill-opacity=".08" stroke="${t.strong}" stroke-width="2" stroke-linejoin="round"/>
-<g><circle cx="${cx}" cy="${cy}" r="45" fill="none" stroke="${t.strong}" stroke-opacity=".4" stroke-dasharray="2 6" stroke-linecap="round"/>
-<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="24s" repeatCount="indefinite"/></g>`;
-  nodes.forEach(([x, y], i) => {
-    const [nx, ny] = nodes[(i + 1) % 6];
-    b += `<line x1="${x}" y1="${y}" x2="${nx}" y2="${ny}" stroke="${t.strong}" stroke-opacity=".22"/>
-<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${t.strong}" stroke-opacity=".55" stroke-width="1.5"/>`;
-  });
-  // packets of "work" flowing from the orchestrator to agents and back
-  [0, 2, 4, 1, 3, 5].forEach((i, k) => {
-    const [x, y] = nodes[i], back = k >= 3;
-    b += `<circle r="2.6" fill="${t.strong}" opacity="0"><animateMotion dur="1.6s" begin="${(k * 0.55).toFixed(2)}s" repeatCount="indefinite" path="M${back ? `${x},${y}L${cx},${cy}` : `${cx},${cy}L${x},${y}`}"/>
-<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="1.6s" begin="${(k * 0.55).toFixed(2)}s" repeatCount="indefinite"/></circle>`;
-  });
-  nodes.forEach(([x, y], i) => {
-    b += `<circle cx="${x}" cy="${y}" r="5" fill="${t.card}" stroke="${t.strong}" stroke-width="2"><animate attributeName="r" values="5;6.5;5" dur="1.6s" begin="${(((i * 2) % 6) * 0.55 + 0.8).toFixed(2)}s" repeatCount="indefinite"/></circle>`;
-  });
-  b += `<circle cx="${cx}" cy="${cy}" r="10" fill="none" stroke="${t.strong}" stroke-width="2"><animate attributeName="r" values="10;22" dur="2.2s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".7;0" dur="2.2s" repeatCount="indefinite"/></circle>
-<circle cx="${cx}" cy="${cy}" r="10" fill="${t.accent}" stroke="${t.strong}" stroke-width="2"/>
-<path d="M${cx},${cy - 5.5}Q${cx + 1},${cy - 1} ${cx + 5.5},${cy}Q${cx + 1},${cy + 1} ${cx},${cy + 5.5}Q${cx - 1},${cy + 1} ${cx - 5.5},${cy}Q${cx - 1},${cy - 1} ${cx},${cy - 5.5}Z" fill="${t.ink}"/></g>`;
+  // mark: AF crest. Lime shield, inner line, A whose right foot meets the F stem.
+  const SH = 'M8,6H112V72C112,104 88,122 60,134C32,122 8,104 8,72Z', k = 0.96;
+  b += `<g class="u" transform="translate(${(cx - 60 * k).toFixed(1)} ${(cy - 70 * k).toFixed(1)}) scale(${k})">
+<path d="${SH}" fill="${t.accent}"/>
+<path class="draw" pathLength="1" d="${SH}" fill="none" stroke="${t.ink}" stroke-width="2.5" transform="translate(60 70) scale(.87) translate(-60 -70)"/>
+<g transform="translate(29 34) scale(.6)" fill="${t.ink}">
+<path fill-rule="evenodd" d="M0,100L22,0H42L64,100H46L42,80H22L18,100Z M25.5,63H38.5L32,31Z"/>
+<rect x="60" y="0" width="17" height="100"/><rect x="77" y="44" width="20" height="15"/><rect class="grow" x="77" y="0" width="27" height="16"/>
+</g></g>`;
   // title in Unbounded Black, drawn as shapes
   const fs = 44, pre = shape("Hi, I'm ", x0, titleY, fs);
   const nm = shape(cfg.firstName, 0, 0, fs);
@@ -208,7 +195,7 @@ function hero(t) {
   // tagline + cursor
   b += `<g class="u" ${delay(160)}>` + lines.map((l, i) => `<text x="${x0}" y="${tagY + i * 22}" class="s" font-size="${size}" fill="${t.muted}">${esc(l)}</text>`).join('');
   const last = lines.at(-1);
-  b += `<rect class="blink" x="${x0 + measure(last, size) + 5}" y="${tagY + (lines.length - 1) * 22 - 13}" width="8" height="16" rx="1" fill="${t.strong}"/></g>`;
+  b += `<rect class="blink" x="${x0 + measure(last, size) * 1.04 + 8}" y="${tagY + (lines.length - 1) * 22 - 13}" width="8" height="16" rx="1" fill="${t.strong}"/></g>`;
   // tags
   let px = x0;
   b += `<g class="u" ${delay(240)}>`;
@@ -283,7 +270,7 @@ function stats(t, a) {
 }
 
 function heatmap(t, data) {
-  const weeks = data.weeks.slice(-26);
+  const months = cfg.heatmapMonths ?? 3, weeks = data.weeks.slice(-Math.round(months * 4.35));
   const today = ymd(new Date());
   const shown = weeks.flat().filter((d) => d.date <= today);
   const total = shown.reduce((s, d) => s + d.count, 0);
@@ -291,27 +278,27 @@ function heatmap(t, data) {
   const q = (p) => nz[Math.min(nz.length - 1, Math.floor(p * nz.length))] ?? 1;
   const cut = [q(0.25), q(0.5), q(0.75)];
   const level = (c) => (!c ? 0 : c <= cut[0] ? 1 : c <= cut[1] ? 2 : c <= cut[2] ? 3 : 4);
-  const cell = 24, gap = 6, gridW = weeks.length * cell + (weeks.length - 1) * gap, x0 = (W - gridW) / 2, y0 = 96;
+  const gap = 6, cell = 34, cw = (W - PAD * 2 - gap * (weeks.length - 1)) / weeks.length, gridW = W - PAD * 2, x0 = PAD, y0 = 96;
   const H = y0 + 7 * cell + 6 * gap + 52;
   const big = num(total);
   let b = `<text x="${x0}" y="50" class="s" font-size="22" font-weight="700" fill="${t.strong}">${big}</text>
-<text x="${x0 + measure(big, 22, true) + 8}" y="50" class="s" font-size="17" font-weight="700" fill="${t.text}">contributions in the last 6 months</text>`;
+<text x="${x0 + measure(big, 22, true) + 8}" y="50" class="s" font-size="17" font-weight="700" fill="${t.text}">contributions in the last ${months} months</text>`;
   let lastLabelCol = -9, lastMonth = '';
   weeks.forEach((wk, c) => {
     const m = wk[0].date.slice(5, 7);
     if (m !== lastMonth) {
-      if (c - lastLabelCol >= 3) { b += `<text x="${x0 + c * (cell + gap)}" y="${y0 - 12}" class="m" font-size="11" fill="${t.muted}">${MONTHS[+m - 1].slice(0, 3)}</text>`; lastLabelCol = c; }
+      if (c - lastLabelCol >= 3) { b += `<text x="${x0 + c * (cw + gap)}" y="${y0 - 12}" class="m" font-size="11" fill="${t.muted}">${MONTHS[+m - 1].slice(0, 3)}</text>`; lastLabelCol = c; }
       lastMonth = m;
     }
-    b += `<g class="f" ${delay(c * 28)}>`;
+    b += `<g class="f" ${delay(c * 60)}>`;
     wk.forEach((d) => {
       if (d.date > today) return;
       const r = new Date(d.date + 'T00:00:00Z').getUTCDay();
-      const x = x0 + c * (cell + gap), y = y0 + r * (cell + gap), L = level(d.count);
-      b += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="5" fill="${t.heat[L]}"><title>${d.count} on ${nice(d.date)}</title></rect>`;
+      const x = x0 + c * (cw + gap), y = y0 + r * (cell + gap), L = level(d.count);
+      b += `<rect x="${x}" y="${y}" width="${cw.toFixed(1)}" height="${cell}" rx="7" fill="${t.heat[L]}"><title>${d.count} on ${nice(d.date)}</title></rect>`;
       if (d.count) {
-        const fs = d.count >= 1000 ? 7 : d.count >= 100 ? 8.5 : 9.5;
-        b += `<text x="${x + cell / 2}" y="${y + cell / 2 + fs * 0.36}" text-anchor="middle" class="m" font-size="${fs}" font-weight="${L >= 3 ? 700 : 400}" fill="${t.heatText[L]}">${d.count}</text>`;
+        const fs = d.count >= 1000 ? 11 : 13;
+        b += `<text x="${x + cw / 2}" y="${y + cell / 2 + fs * 0.36}" text-anchor="middle" class="m" font-size="${fs}" font-weight="${L >= 3 ? 700 : 400}" fill="${t.heatText[L]}">${d.count}</text>`;
       }
     });
     b += '</g>';
@@ -322,27 +309,82 @@ function heatmap(t, data) {
   b += `<text x="${lx - 8}" y="${fy}" text-anchor="end" class="m" font-size="10" fill="${t.muted}">less</text>`;
   t.heat.forEach((c, i) => { b += `<rect x="${lx + i * 18}" y="${fy - 10}" width="13" height="13" rx="3" fill="${c}"/>`; });
   b += `<text x="${lx + 5 * 18 + 4}" y="${fy}" class="m" font-size="10" fill="${t.muted}">more</text>`;
-  return frame(t, W, H, `${big} contributions in the last 6 months`, b);
+  return frame(t, W, H, `${big} contributions in the last ${months} months`, b);
 }
 
-function now(t) {
-  const rowH = 46, y0 = 72, H = y0 + cfg.now.length * rowH + 14;
-  let b = `<text x="${PAD}" y="46" class="s" font-size="19" font-weight="700" fill="${t.text}">Right now</text>`;
-  cfg.now.forEach((it, i) => {
-    const y = y0 + i * rowH, hot = i === 0;
-    b += `<g class="u" ${delay(i * 90)}>`;
-    if (i) b += `<line x1="${PAD}" y1="${y - 8}" x2="${W - PAD}" y2="${y - 8}" stroke="${t.border}" stroke-dasharray="2 4"/>`;
-    b += `<rect x="${PAD}" y="${y}" width="96" height="24" rx="6" fill="${hot ? t.accent : 'none'}" stroke="${hot ? t.accent : t.border}"/>
-<text x="${PAD + 48}" y="${y + 16}" text-anchor="middle" class="m" font-size="10.5" font-weight="700" letter-spacing=".8" fill="${hot ? t.ink : t.muted}">${esc(it.tag.toUpperCase())}</text>
-<text x="${PAD + 112}" y="${y + 17}" class="s" font-size="15" font-weight="700" fill="${t.text}">${esc(it.text)}</text>`;
-    if (it.note) b += `<text x="${PAD + 112 + measure(it.text, 15, true) + 12}" y="${y + 17}" class="s" font-size="14" fill="${t.muted}">${esc('— ' + it.note)}</text>`;
-    b += '</g>';
+function terminal(t) {
+  const T = cfg.terminal, lh = 30, x = PAD + 24;
+  const lines = [['cmd', 'whoami'], ...T.whoami.map((l, i) => [i ? 'out' : 'bold', l]), ['gap'], ['cmd', 'cat now.txt'], ...T.now.map((l) => ['item', l]), ['gap'], ['prompt']];
+  let y = 86, at = 0.4, b = '';
+  const H = 64 + lines.reduce((s, [k]) => s + (k === 'gap' ? 12 : lh), 0) + 18;
+  b += `<line x1="0" y1="46" x2="${W}" y2="46" stroke="${t.border}"/>
+${['#FF5F57', t.muted, t.accent].map((c, i) => `<circle cx="${PAD + i * 18}" cy="23" r="6" fill="${c}" fill-opacity="${i === 1 ? 0.5 : 1}"/>`).join('')}
+<text x="${W / 2}" y="27" text-anchor="middle" class="m" font-size="12" fill="${t.muted}">${esc(T.host)}</text>`;
+  lines.forEach(([k, txt], i) => {
+    if (k === 'gap') { y += 12; return; }
+    if (k === 'prompt') { b += `<text x="${x}" y="${y}" class="m" font-size="16" font-weight="700" fill="${t.strong}">$</text><rect class="blink" x="${x + 18}" y="${y - 14}" width="9" height="18" fill="${t.strong}"/>`; return; }
+    const full = (k === 'cmd' ? '$ ' : k === 'item' ? '→ ' : '') + txt;
+    const w = mono(full, 16) + 6, dur = k === 'cmd' ? Math.max(0.35, txt.length * 0.06) : 0.25;
+    const tot = (at + dur).toFixed(2), kt = (at / (at + dur)).toFixed(3);
+    // typing effect: a mask that grows over each line (falls back to fully visible)
+    b += `<clipPath id="c${i}"><rect x="${x - 2}" y="${y - 20}" width="${w}" height="28"><animate attributeName="width" values="0;0;${w}" keyTimes="0;${kt};1" dur="${tot}s" fill="freeze"/></rect></clipPath>
+<g clip-path="url(#c${i})"><text x="${x}" y="${y}" class="m" font-size="16" xml:space="preserve">`;
+    if (k === 'cmd') b += `<tspan fill="${t.strong}" font-weight="700">$ </tspan><tspan fill="${t.text}" font-weight="700">${esc(txt)}</tspan>`;
+    else if (k === 'item') b += `<tspan fill="${t.muted}">→ </tspan><tspan fill="${t.text}">${esc(txt)}</tspan>`;
+    else b += `<tspan fill="${k === 'bold' ? t.text : t.muted}" font-weight="${k === 'bold' ? 700 : 400}">${esc(txt)}</tspan>`;
+    b += `</text></g>`;
+    at += dur + (k === 'cmd' ? 0.25 : 0.12); y += lh;
   });
-  return frame(t, W, H, 'What I am working on right now', b);
+  return frame(t, W, H, `whoami: ${T.whoami.join(' ')}`, b);
 }
+
+function role(t) {
+  const R = cfg.role, n = R.steps.length;
+  const head = shape(R.headline, PAD, 104, 32);
+  const lines = wrap(R.text, 16, W - PAD * 2);
+  let y = 142;
+  let b = `<text x="${PAD}" y="50" class="m" font-size="12" font-weight="700" letter-spacing="1" fill="${t.strong}">${esc(R.eyebrow.toUpperCase())}</text>
+<path class="u" d="${head.d}" fill="${t.text}"/>`;
+  lines.forEach((l) => { b += `<text x="${PAD}" y="${y}" class="s" font-size="16" fill="${t.muted}">${esc(l)}</text>`; y += 25; });
+  y += 14;
+  b += `<text x="${PAD}" y="${y}" class="m" font-size="11" fill="${t.muted}">${esc(R.stepsLabel)}</text>`;
+  const sy = y + 14, gap = 10, sw = (W - PAD * 2 - gap * (n - 1)) / n, sh = 66;
+  R.steps.forEach(([name, sub], i) => {
+    const sx = PAD + i * (sw + gap);
+    b += `<g class="u" ${delay(i * 70)}><rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="10" fill="${t.tile}" stroke="${t.border}"/>
+<text x="${sx + 14}" y="${sy + 26}" class="m" font-size="11" fill="${t.muted}">${String(i + 1).padStart(2, '0')}</text>
+<text x="${sx + 36}" y="${sy + 26}" class="m" font-size="14" font-weight="700" fill="${t.text}">${esc(name)}</text>
+<text x="${sx + 14}" y="${sy + 49}" class="m" font-size="10" fill="${t.muted}">${esc(sub)}</text></g>`;
+  });
+  // highlight walks through the steps, like a feature moving down the pipeline
+  const xs = R.steps.map((_, i) => (PAD + i * (sw + gap) - 1).toFixed(1));
+  b += `<rect x="${xs[3]}" y="${sy - 1}" width="${(sw + 2).toFixed(1)}" height="${sh + 2}" rx="11" fill="none" stroke="${t.strong}" stroke-width="2">
+<animate attributeName="x" values="${xs.join(';')}" dur="${n * 1.2}s" calcMode="discrete" repeatCount="indefinite"/></rect>`;
+  return frame(t, W, sy + sh + 30, `${R.eyebrow}. ${R.headline}. ${R.text}`, b);
+}
+
+function featured(t) {
+  const F = cfg.featured;
+  const name = shape(F.name, PAD, 108, 44);
+  const lines = wrap(F.text, 16, W - PAD * 2);
+  let y = 148, b = `<text x="${PAD}" y="50" class="m" font-size="12" font-weight="700" letter-spacing="1" fill="${t.strong}">${esc(F.eyebrow.toUpperCase())}</text>
+<path class="u" d="${name.d}" fill="${t.text}"/>
+<circle class="pulse" cx="${(PAD + name.w + 16).toFixed(1)}" cy="78" r="6" fill="${t.strong}"/>`;
+  lines.forEach((l) => { b += `<text x="${PAD}" y="${y}" class="s" font-size="16" fill="${t.muted}">${esc(l)}</text>`; y += 25; });
+  const ty = y + 8, n = F.tiles.length, gap = 14, tw = (W - PAD * 2 - gap * (n - 1)) / n, th = 96;
+  F.tiles.forEach(([big, label], i) => {
+    const tx = PAD + i * (tw + gap), hot = i === 0;
+    const ls = wrap(label, 12.5, tw - 36);
+    b += `<g class="u" ${delay(150 + i * 90)}><rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="12" fill="${hot ? t.accent : t.tile}" stroke="${hot ? t.accent : t.border}"/>
+<text x="${tx + 18}" y="${ty + 44}" class="s" font-size="34" font-weight="700" letter-spacing="-1" fill="${hot ? t.ink : t.text}">${esc(big)}</text>
+${ls.map((l, j) => `<text x="${tx + 18}" y="${ty + 68 + j * 15}" class="s" font-size="12.5" fill="${hot ? t.ink : t.muted}" fill-opacity="${hot ? 0.75 : 1}">${esc(l)}</text>`).join('')}</g>`;
+  });
+  return frame(t, W, ty + th + 28, `${F.eyebrow}: ${F.name}. ${F.text}`, b);
+}
+
 
 function stack(t) {
-  const cx0 = PAD + 120, chipH = 26;
+  const cx0 = PAD + 116, chipH = 26;
   let y = 72, b = `<text x="${PAD}" y="46" class="s" font-size="19" font-weight="700" fill="${t.text}">Toolbox</text>`;
   cfg.stack.forEach((g, gi) => {
     b += `<g class="u" ${delay(gi * 90)}><text x="${PAD}" y="${y + 17}" class="m" font-size="11" letter-spacing=".8" fill="${t.muted}">${esc(g.group.toUpperCase())}</text>`;
@@ -359,32 +401,6 @@ function stack(t) {
   return frame(t, W, y + 14, 'Tools I use', b);
 }
 
-function languages(t, data) {
-  const skip = new Set(cfg.excludeLanguages ?? []);
-  const all = data.langs.filter((l) => !skip.has(l.name)).sort((a, b) => b.size - a.size);
-  const sum = all.reduce((s, l) => s + l.size, 0) || 1;
-  const max = cfg.maxLanguages ?? 6;
-  const top = all.slice(0, max).map((l) => ({ ...l, pct: (l.size / sum) * 100 }));
-  const rest = all.slice(max).reduce((s, l) => s + l.size, 0);
-  if (rest) top.push({ name: 'Other', color: t.muted, pct: (rest / sum) * 100 });
-  const bw = W - PAD * 2, by = 68, cols = 3, colW = bw / cols, rows = Math.ceil(top.length / cols);
-  const H = by + 36 + rows * 28 + 12;
-  let b = `<text x="${PAD}" y="46" class="s" font-size="19" font-weight="700" fill="${t.text}">Languages I ship in</text>
-<text x="${W - PAD}" y="45" text-anchor="end" class="m" font-size="11" fill="${t.muted}">by code size · ${data.repoCount} repos</text>
-<clipPath id="bar"><rect x="${PAD}" y="${by}" width="${bw}" height="12" rx="6"/></clipPath>
-<g clip-path="url(#bar)"><rect x="${PAD}" y="${by}" width="${bw}" height="12" fill="${t.tile}"/><g class="grow">`;
-  let x = PAD;
-  top.forEach((l) => { const w = (l.pct / 100) * bw; b += `<rect x="${x.toFixed(2)}" y="${by}" width="${(w + 0.5).toFixed(2)}" height="12" fill="${l.color}"/>`; x += w; });
-  b += '</g></g>';
-  top.forEach((l, i) => {
-    const cx = PAD + (i % cols) * colW, cy = by + 44 + Math.floor(i / cols) * 28;
-    b += `<g class="f" ${delay(500 + i * 60)}><circle cx="${cx + 6}" cy="${cy - 4}" r="5" fill="${l.color}"/>
-<text x="${cx + 20}" y="${cy}" class="s" font-size="14" fill="${t.text}">${esc(l.name)}</text>
-<text x="${cx + colW - 24}" y="${cy}" text-anchor="end" class="m" font-size="12" fill="${t.muted}">${l.pct.toFixed(1)}%</text></g>`;
-  });
-  return frame(t, W, H, 'Languages I use most', b);
-}
-
 // ───────────────────────── readme ─────────────────────────
 const pic = (name, alt, attrs = 'width="100%"') =>
   `<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/${name}-light.svg"><img alt="${esc(alt)}" src="./assets/${name}-dark.svg" ${attrs}></picture>`;
@@ -399,15 +415,17 @@ ${pic('hero', `Hi, I'm ${cfg.firstName}. ${cfg.tagline}`)}
 
   ${btns}
 
-${pic('now', 'What I am working on right now')}
+${pic('terminal', 'whoami')}
+
+${pic('role', cfg.role.headline)}
+
+${pic('featured', 'Featured project: ' + cfg.featured.name)}
 
 ${pic('stats', 'My GitHub numbers')}
 
-${pic('heatmap', 'Contributions in the last 6 months')}
+${pic('heatmap', `Contributions in the last ${cfg.heatmapMonths ?? 3} months`)}
 
 ${pic('stack', 'Tools I use')}
-
-${pic('languages', 'Languages I use most')}
 
 <sub>Every card here is drawn by my own script and redrawn every night by a GitHub Action. No third-party stat widgets.</sub>
 
@@ -424,9 +442,10 @@ for (const [name, t] of Object.entries(THEMES)) {
   write('hero', hero(t));
   write('stats', stats(t, a));
   write('heatmap', heatmap(t, data));
-  write('now', now(t));
+  write('terminal', terminal(t));
+  write('role', role(t));
+  write('featured', featured(t));
   write('stack', stack(t));
-  write('languages', languages(t, data));
   for (const l of links) write('btn-' + slug(l.label), button(t, l));
 }
 fs.writeFileSync(path.join(ROOT, 'README.md'), readme(links));
