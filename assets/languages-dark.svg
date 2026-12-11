@@ -18,21 +18,21 @@
 <rect x=".5" y=".5" width="839" height="199" rx="16" fill="#0E131A" stroke="#262D36"/>
 <rect x=".5" y=".5" width="839" height="199" rx="16" fill="url(#g)"/>
 <text x="28" y="46" class="s" font-size="19" font-weight="700" fill="#E6EDF3">Languages I ship in</text>
-<text x="812" y="45" text-anchor="end" class="m" font-size="11" fill="#8B949E">by code size · 23 repos</text>
+<text x="812" y="45" text-anchor="end" class="m" font-size="11" fill="#8B949E">by code size · 52 repos</text>
 <clipPath id="bar"><rect x="28" y="68" width="784" height="12" rx="6"/></clipPath>
-<g clip-path="url(#bar)"><rect x="28" y="68" width="784" height="12" fill="#151B23"/><g class="grow"><rect x="28.00" y="68" width="397.28" height="12" fill="#3178c6"/><rect x="424.78" y="68" width="228.28" height="12" fill="#3572A5"/><rect x="652.55" y="68" width="88.67" height="12" fill="#f1e05a"/><rect x="740.73" y="68" width="44.59" height="12" fill="#563d7c"/><rect x="784.81" y="68" width="16.66" height="12" fill="#336790"/><rect x="800.98" y="68" width="7.11" height="12" fill="#384d54"/><rect x="807.59" y="68" width="4.91" height="12" fill="#8B949E"/></g></g><g class="f" style="animation-delay:500ms"><circle cx="34" cy="108" r="5" fill="#3178c6"/>
+<g clip-path="url(#bar)"><rect x="28" y="68" width="784" height="12" fill="#151B23"/><g class="grow"><rect x="28.00" y="68" width="550.41" height="12" fill="#3178c6"/><rect x="577.91" y="68" width="63.00" height="12" fill="#336790"/><rect x="640.40" y="68" width="54.89" height="12" fill="#3572A5"/><rect x="694.80" y="68" width="48.02" height="12" fill="#f1e05a"/><rect x="742.32" y="68" width="31.29" height="12" fill="#e34c26"/><rect x="773.11" y="68" width="18.17" height="12" fill="#663399"/><rect x="790.78" y="68" width="21.72" height="12" fill="#8B949E"/></g></g><g class="f" style="animation-delay:500ms"><circle cx="34" cy="108" r="5" fill="#3178c6"/>
 <text x="48" y="112" class="s" font-size="14" fill="#E6EDF3">TypeScript</text>
-<text x="265.3333333333333" y="112" text-anchor="end" class="m" font-size="12" fill="#8B949E">50.6%</text></g><g class="f" style="animation-delay:560ms"><circle cx="295.3333333333333" cy="108" r="5" fill="#3572A5"/>
-<text x="309.3333333333333" y="112" class="s" font-size="14" fill="#E6EDF3">Python</text>
-<text x="526.6666666666666" y="112" text-anchor="end" class="m" font-size="12" fill="#8B949E">29.1%</text></g><g class="f" style="animation-delay:620ms"><circle cx="556.6666666666666" cy="108" r="5" fill="#f1e05a"/>
-<text x="570.6666666666666" y="112" class="s" font-size="14" fill="#E6EDF3">JavaScript</text>
-<text x="788" y="112" text-anchor="end" class="m" font-size="12" fill="#8B949E">11.2%</text></g><g class="f" style="animation-delay:680ms"><circle cx="34" cy="136" r="5" fill="#563d7c"/>
-<text x="48" y="140" class="s" font-size="14" fill="#E6EDF3">CSS</text>
-<text x="265.3333333333333" y="140" text-anchor="end" class="m" font-size="12" fill="#8B949E">5.6%</text></g><g class="f" style="animation-delay:740ms"><circle cx="295.3333333333333" cy="136" r="5" fill="#336790"/>
-<text x="309.3333333333333" y="140" class="s" font-size="14" fill="#E6EDF3">PLpgSQL</text>
-<text x="526.6666666666666" y="140" text-anchor="end" class="m" font-size="12" fill="#8B949E">2.1%</text></g><g class="f" style="animation-delay:800ms"><circle cx="556.6666666666666" cy="136" r="5" fill="#384d54"/>
-<text x="570.6666666666666" y="140" class="s" font-size="14" fill="#E6EDF3">Dockerfile</text>
-<text x="788" y="140" text-anchor="end" class="m" font-size="12" fill="#8B949E">0.8%</text></g><g class="f" style="animation-delay:860ms"><circle cx="34" cy="164" r="5" fill="#8B949E"/>
+<text x="265.3333333333333" y="112" text-anchor="end" class="m" font-size="12" fill="#8B949E">70.1%</text></g><g class="f" style="animation-delay:560ms"><circle cx="295.3333333333333" cy="108" r="5" fill="#336790"/>
+<text x="309.3333333333333" y="112" class="s" font-size="14" fill="#E6EDF3">PLpgSQL</text>
+<text x="526.6666666666666" y="112" text-anchor="end" class="m" font-size="12" fill="#8B949E">8.0%</text></g><g class="f" style="animation-delay:620ms"><circle cx="556.6666666666666" cy="108" r="5" fill="#3572A5"/>
+<text x="570.6666666666666" y="112" class="s" font-size="14" fill="#E6EDF3">Python</text>
+<text x="788" y="112" text-anchor="end" class="m" font-size="12" fill="#8B949E">6.9%</text></g><g class="f" style="animation-delay:680ms"><circle cx="34" cy="136" r="5" fill="#f1e05a"/>
+<text x="48" y="140" class="s" font-size="14" fill="#E6EDF3">JavaScript</text>
+<text x="265.3333333333333" y="140" text-anchor="end" class="m" font-size="12" fill="#8B949E">6.1%</text></g><g class="f" style="animation-delay:740ms"><circle cx="295.3333333333333" cy="136" r="5" fill="#e34c26"/>
+<text x="309.3333333333333" y="140" class="s" font-size="14" fill="#E6EDF3">HTML</text>
+<text x="526.6666666666666" y="140" text-anchor="end" class="m" font-size="12" fill="#8B949E">3.9%</text></g><g class="f" style="animation-delay:800ms"><circle cx="556.6666666666666" cy="136" r="5" fill="#663399"/>
+<text x="570.6666666666666" y="140" class="s" font-size="14" fill="#E6EDF3">CSS</text>
+<text x="788" y="140" text-anchor="end" class="m" font-size="12" fill="#8B949E">2.3%</text></g><g class="f" style="animation-delay:860ms"><circle cx="34" cy="164" r="5" fill="#8B949E"/>
 <text x="48" y="168" class="s" font-size="14" fill="#E6EDF3">Other</text>
-<text x="265.3333333333333" y="168" text-anchor="end" class="m" font-size="12" fill="#8B949E">0.6%</text></g>
+<text x="265.3333333333333" y="168" text-anchor="end" class="m" font-size="12" fill="#8B949E">2.7%</text></g>
 </svg>
